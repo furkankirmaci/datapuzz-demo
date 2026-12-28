@@ -6,13 +6,11 @@ that no changed file goes unexplained.
 
 ## See the check at work
 
-[Pull request 1](https://github.com/furkankirmaci/datapuzz-demo/pull/1) adds a function to `src/cart.py`. It stays open as
-an example:
+[Pull request 1](https://github.com/furkankirmaci/datapuzz-demo/pull/1) added a function to `src/cart.py`:
 
-1. The first commit changes the file, and no piece says so. The check fails:
+1. The first commit changed the file, and no piece said so. The check failed:
    `src/cart.py: no new piece names this new or changed file`
-2. The second commit adds the piece [`total`](https://github.com/furkankirmaci/datapuzz-demo/blob/show-total/puzzle/total.puzz.md).
-   The check passes.
+2. The second commit added the piece [`total`](puzzle/total.puzz.md). The check passed, and the change was merged.
 
 ## Follow the story
 
