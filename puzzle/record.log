@@ -1,2 +1,5 @@
 {"n":1,"piece":"goal","sha256":"82d0bfb7e38e2ab1a5bc0eb8ef4a5e1daf4f90a70f2ca31c43eeefb68aef6640","files":{},"time":1798493076,"prev":""}
 {"n":2,"piece":"setup","sha256":"e6e68667aff28c9e56b86360e5ce65278dc6feddbe5da29f46bff46ab02dd6c5","files":{},"time":1798493076,"prev":"4f2b216cefad068c5b8078fad4e8d74fc6de4428a8f1e474d50cbf9bf5e70707"}
+{"n":3,"piece":"checked","sha256":"7a8a5e1602c9e9085fd68ebb6b449ffaa04ca6fbe46fa8cfb4893f57a15b440d","files":{},"time":1798493077,"prev":"4c9f3d7247bcdb25f5ef803b0c36256aaf032bbabf09457a8bc532f5781780a0"}
+{"n":4,"piece":"empty-cart-cause","sha256":"c9e1ebb77d2e9bc02e228e542169079c352b861483c29f75f56efb3e572e127b","files":{"src/cart.py":"74441f268e8e31ce19abc1b7cfb3ebb232285a5cf5da130c8b0437d2a799a010"},"time":1798493077,"prev":"3be840f8c8df656ae545cc7ae7197687cf2d747ef3ac6f50a02aa36ffb78fcd3"}
+{"n":5,"piece":"empty-cart-fix","sha256":"18c7ba4459a7f7968242093d9e8ee6f7b4a9cd8eea71edd2889deeaaa49ee39f","files":{"src/cart.py":"74441f268e8e31ce19abc1b7cfb3ebb232285a5cf5da130c8b0437d2a799a010"},"time":1798493077,"prev":"b3ab8e73eda8b529d9ad6aae0bb8afed357ab9fddc093979b19cc4611973dc27"}
