@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "if ! command -v datapuzz >/dev/null; then echo \"Nothing was checked: datapuzz, which keeps the record in puzzle, is not installed or not in the PATH. Get it from https://github.com/furkankirmaci/datapuzz/releases\" >&2; exit 1; fi; datapuzz hook \"${CLAUDE_PROJECT_DIR}/puzzle\" --root \"${CLAUDE_PROJECT_DIR}\" || exit 2",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "command": "if command -v datapuzz >/dev/null; then datapuzz hook \"${CLAUDE_PROJECT_DIR}/puzzle\" --root \"${CLAUDE_PROJECT_DIR}\" || exit 1; fi",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "command": "if ! command -v datapuzz >/dev/null; then echo \"Nothing was checked: datapuzz, which keeps the record in puzzle, is not installed or not in the PATH. Get it from https://github.com/furkankirmaci/datapuzz/releases\" >&2; exit 1; fi; datapuzz hook \"${CLAUDE_PROJECT_DIR}/puzzle\" --root \"${CLAUDE_PROJECT_DIR}\" || exit 2",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "if command -v datapuzz >/dev/null; then datapuzz hook \"${CLAUDE_PROJECT_DIR}/puzzle\" --root \"${CLAUDE_PROJECT_DIR}\" || exit 1; fi",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}
