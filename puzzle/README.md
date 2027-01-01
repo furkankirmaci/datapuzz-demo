@@ -11,15 +11,18 @@ confidence: high
 answers: goal.cause
 ---
 
-`average_price` divides by zero when the cart is empty.
+`average_price` divided by zero when the cart was empty. In `src/cart.py` it now returns 0.
+
+## Must
+- empty: an empty cart costs 0
+- average: other carts cost the average of their prices
+- input: a price below 0 raises ValueError
 
 ## Basis
-- source src/cart.py: "return total / len(items)"
-- an empty cart makes `len(items)` zero
+- source src/cart.py: "if not items: return 0"
+- proof empty: `python -c "from src.cart import average_price as a; assert a([]) == 0"`
+- proof average: `python -c "from src.cart import average_price as a; assert a([2, 4]) == 3"`
 - assumption: carts can be empty at checkout
-
-## Needs
-- policy (code_reader): should an empty cart be accepted?
 ```
 
 Write as you like. Only this matters:
@@ -27,6 +30,15 @@ Write as you like. Only this matters:
 - **Quote what others will rely on.** `source FILE: "exact words"` is checked against the file. Any other line in
   Basis is your reasoning. Mark what you did not verify with `assumption:`. Copy quotation marks as they are:
   `source a.py: "print("hi")"`. Two quotes in one line are joined by `and`, with no words of your own in between.
+- **Must** is for whoever changes code. Before you change it, list everything that the changed code has to do: what the
+  task says, and every promise in its docstring, comments and docs, also those that nobody complained about. One short
+  line each. Then give each line a proof in Basis, ``proof NAME: `COMMAND` ``: a command that succeeds only if the code
+  does this. Try to break the promise, with the cases most likely to: empty texts and lists within others, zero, equal
+  values, the limits. Quote the code that the proof is about. For a line in another piece it is
+  ``proof goal.empty: `COMMAND` ``. If the code breaks one of its promises, that is a bug too: fix it. If you leave
+  something undone, keep its line without a proof, as `input` above. It then counts as open, and the work as not
+  complete. `datapuzz check FOLDER --prove` runs the proofs, so you need not try them by hand first. It also breaks the code
+  in small ways. If it says that no proof notices one of them, add that case to a proof, unless it makes no difference.
 - **Prove it with a command if you can:** ``test: `COMMAND` ``, on one line. It must succeed only if the claim holds.
   To show a bug, write `bug-test:` instead, with a command that succeeds while the bug is there. It may fail once the
   bug is fixed, which a `test:` may not. For "an empty cart costs 1 instead of 0" that is
@@ -36,7 +48,8 @@ Write as you like. Only this matters:
   `confidence` is `low`, `medium` or `high`.
 - **Links** name other pieces, with commas between several: `answers: piece.need`, `based_on`, `agrees`,
   `contradicts`, `replaces`.
-- **Needs** ask others for something. Leave the section out if you need nothing.
+- **Needs** ask others for something, as in `- policy (code_reader): may a cart be empty?` under `## Needs`. Leave the
+  section out if you need nothing.
 - A quote from the last commit stays valid when someone fixes that line. Do not rewrite your finding for it.
 - Name every other file that you create or change in a piece, and say what you changed. To quote it is not enough,
   and a `task` does not count.
@@ -51,8 +64,8 @@ Write as you like. Only this matters:
   record.
 
 If you have the `datapuzz` command, run it from the project root: `datapuzz read FOLDER` first. It prints all
-pieces at once with what is in doubt, so you need not open them. Run `datapuzz check FOLDER` once at the end, and
-fix the mistakes in your own files.
+pieces at once with what is in doubt, so you need not open them. Run `datapuzz check FOLDER` once at the end, with
+`--prove` if you wrote proofs, and fix the mistakes in your own files.
 
 If others rely on certain fields, define a shape in `CodeFix.puzz.md` with `intent: shape`:
 
