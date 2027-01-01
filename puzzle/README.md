@@ -28,8 +28,9 @@ Write as you like. Only this matters:
   Basis is your reasoning. Mark what you did not verify with `assumption:`. Copy quotation marks as they are:
   `source a.py: "print("hi")"`. Two quotes in one line are joined by `and`, with no words of your own in between.
 - **Prove it with a command if you can:** ``test: `COMMAND` ``, on one line. It must succeed only if the claim holds.
-  So the test of a bug succeeds while the bug is there. For "an empty cart costs 1 instead of 0" that is
-  ``test: `python -c "from cart import total; assert total([]) == 1"` ``. Run it yourself before you write it down.
+  To show a bug, write `bug-test:` instead, with a command that succeeds while the bug is there. It may fail once the
+  bug is fixed, which a `test:` may not. For "an empty cart costs 1 instead of 0" that is
+  ``bug-test: `python -c "from cart import total; assert total([]) == 1"` ``. Run it yourself before you write it down.
   `datapuzz check` lists it as `not run`, because a person allows tests with `--run`. That is not a mistake.
 - **intent** is `task`, `finding`, `question`, `review`, `objection`, `decision` or `result` (the final answer).
   `confidence` is `low`, `medium` or `high`.
@@ -37,13 +38,15 @@ Write as you like. Only this matters:
   `contradicts`, `replaces`.
 - **Needs** ask others for something. Leave the section out if you need nothing.
 - A quote from the last commit stays valid when someone fixes that line. Do not rewrite your finding for it.
-- Name every other file that you create or change in a piece, and say what you changed. To quote it is not enough.
+- Name every other file that you create or change in a piece, and say what you changed. To quote it is not enough,
+  and a `task` does not count.
   Leave no messages anywhere else.
 - Change only your own files. If a piece of someone else is wrong, write an `objection` with `contradicts: its-name`.
   If only a part is wrong, say which. Somebody who wrote neither of the two settles it with a `decision` that is
   `based_on` both, or an author replaces their piece.
 - Only whoever wrote the task ends the work, with a `result`, or by a `review` that `agrees` with the result of
-  another. If your part is done, write a `finding`.
+  another. Each task needs its own, so link the result to the task or to its answers, as in `based_on: goal`. If your
+  part is done, write a `finding`.
 - A piece in `record.log` is final. To correct your own, write a new one with `replaces: its-name`. Never edit the
   record.
 
