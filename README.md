@@ -12,6 +12,12 @@ that no changed file goes unexplained.
    `src/cart.py: no new piece names this new or changed file`
 2. The second commit added the piece [`total`](puzzle/total.puzz.md). The check passed, and the change was merged.
 
+[Pull request 5](https://github.com/furkankirmaci/datapuzz-demo/pull/5) added the price of shipping, with proofs:
+
+1. The piece [`shipping`](puzzle/shipping.puzz.md) proved both things it promised, but did not say that big orders cost more.
+   The check failed: ``src/cart.py:15: no proof notices if `return 9` is gone``
+2. The piece [`shipping-proven`](puzzle/shipping-proven.puzz.md) replaced it, with that rule and a proof. The check passed.
+
 ## Follow the story
 
 The checkout of the shop failed for empty carts. Read the pieces in this order:

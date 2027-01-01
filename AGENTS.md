@@ -28,7 +28,8 @@ confidence: high
 - `Must` lists what the changed code has to do: the task, and every promise in its docstring, comments and docs, also those
   that nobody complained about. Keep them all. What you leave undone stays there without a proof, as `input` here.
 - Each proof is a command on one line that fails if the code breaks that promise. Choose the case that is most likely to
-  break it: something empty inside something else, zero, equal values, a limit.
+  break it: something empty inside something else, zero, equal values, a limit. Better still, loop over all small inputs
+  and compare with a second, simpler way to the answer.
 - `source` quotes the code word for word.
 
 The proofs are your tests, so do not try the same by hand before. Run them all with one command from the top folder, and
