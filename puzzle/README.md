@@ -38,7 +38,7 @@ Write as you like. Only this matters:
   ``proof goal.empty: `COMMAND` ``. If the code breaks one of its promises, that is a bug too: fix it. If you leave
   something undone, keep its line without a proof, as `input` above. It then counts as open, and the work as not
   complete. `datapuzz check FOLDER --prove` runs the proofs, so you need not try them by hand first. It also removes
-  changed lines and turns conditions around. If no proof notices, that is a mistake: prove a case that needs the line. Only
+  changed lines, turns conditions around and changes numbers. If no proof notices, that is a mistake: prove a case that needs the line. Only
   if there is none, write `- unproven src/cart.py:12: REASON` in Basis. Every changed file needs a proof too, in a piece
   that quotes it, or `- unproven conf.yaml: REASON`. Keep each proof below 10 seconds.
 - **One strong proof beats many examples.** In one short test file, loop over all small inputs and compare with a second,
