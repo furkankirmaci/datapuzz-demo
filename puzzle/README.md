@@ -37,8 +37,13 @@ Write as you like. Only this matters:
   values, the limits. Quote the code that the proof is about. For a line in another piece it is
   ``proof goal.empty: `COMMAND` ``. If the code breaks one of its promises, that is a bug too: fix it. If you leave
   something undone, keep its line without a proof, as `input` above. It then counts as open, and the work as not
-  complete. `datapuzz check FOLDER --prove` runs the proofs, so you need not try them by hand first. It also breaks the code
-  in small ways. If it says that no proof notices one of them, add that case to a proof, unless it makes no difference.
+  complete. `datapuzz check FOLDER --prove` runs the proofs, so you need not try them by hand first. It also removes
+  changed lines and turns conditions around. If no proof notices, that is a mistake: prove a case that needs the line. Only
+  if there is none, write `- unproven src/cart.py:12: REASON` in Basis. Every changed file needs a proof too, in a piece
+  that quotes it, or `- unproven conf.yaml: REASON`. Keep each proof below 10 seconds.
+- **One strong proof beats many examples.** In one short test file, loop over all small inputs and compare with a second,
+  simpler way to the answer. Add what people forget: huge numbers, upper and lower case, odd characters, a failure or
+  another thread in the middle.
 - **Prove it with a command if you can:** ``test: `COMMAND` ``, on one line. It must succeed only if the claim holds.
   To show a bug, write `bug-test:` instead, with a command that succeeds while the bug is there. It may fail once the
   bug is fixed, which a `test:` may not. For "an empty cart costs 1 instead of 0" that is
