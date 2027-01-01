@@ -14,7 +14,7 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - uses: furkankirmaci/datapuzz@v0.2.17
+      - uses: furkankirmaci/datapuzz@v0.2.18
         with:
           folder: puzzle
           prove: true
